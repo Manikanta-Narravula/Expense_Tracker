@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Reports · SpendWise{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR DATA</p><h1>Reports & exports</h1><p class="muted">Download your transaction history for your own records.</p></div></div>
+<div class="export-grid">
+  <article class="panel export-card"><span class="export-icon green">▤</span><h2>CSV report</h2><p class="muted">A simple spreadsheet-compatible file of all your transactions.</p><a class="btn btn-secondary" href="{{ url_for('export_csv') }}">Download CSV ↓</a></article>
+  <article class="panel export-card"><span class="export-icon blue">▦</span><h2>Excel report</h2><p class="muted">An Excel workbook with transaction columns.</p><a class="btn btn-secondary" href="{{ url_for('export_excel') }}">Download Excel ↓</a></article>
+  <article class="panel export-card"><span class="export-icon orange">▧</span><h2>PDF report</h2><p class="muted">A printable PDF summary of your transactions.</p><a class="btn btn-secondary" href="{{ url_for('export_pdf') }}">Download PDF ↓</a></article>
+</div>
+<div class="notice"><strong>Privacy note:</strong> Reports include only the transactions belonging to the account currently signed in.</div>
+{% endblock %}

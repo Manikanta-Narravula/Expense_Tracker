@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create account · SpendWise{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-symbol">₹</div><p class="eyebrow">GET STARTED</p><h1>Create your account</h1>
+  <p class="muted">A clearer picture of your money starts here.</p>
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name</label><input type="text" name="full_name" placeholder="Your name" maxlength="100" autocomplete="name" required>
+    <label>Phone number</label><input type="tel" name="phone_number" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+    <label>Password <span class="hint-inline">At least 8 characters</span></label>
+    <div class="password-wrap"><input id="password" type="password" name="password" placeholder="Create a password" minlength="8" autocomplete="new-password" required><button type="button" class="show-password" data-password-toggle="password">Show</button></div>
+    <label>Confirm password</label><div class="password-wrap"><input id="confirm-password" type="password" name="confirm_password" placeholder="Enter password again" minlength="8" autocomplete="new-password" required><button type="button" class="show-password" data-password-toggle="confirm-password">Show</button></div>
+    <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button>
+  </form><p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if item else 'Add' }} transaction · SpendWise{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">MONEY MOVEMENT</p><h1>{{ 'Edit transaction' if item else 'Add a transaction' }}</h1><p class="muted">Record income or an expense.</p></div><a class="btn btn-secondary" href="{{ url_for('transactions') }}">← Back</a></div>
+<div class="form-panel panel">
+<form method="post" class="form-grid">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field full"><label>Transaction type</label><select name="kind" id="kind-select"><option value="expense" {{ 'selected' if not item or item.kind=='expense' else '' }}>Expense</option><option value="income" {{ 'selected' if item and item.kind=='income' else '' }}>Income</option></select></div>
+  <div class="field"><label>Amount (₹)</label><input type="number" name="amount" min="0.01" max="9999999999" step="0.01" placeholder="0.00" value="{{ item.amount if item else '' }}" required></div>
+  <div class="field"><label>Date</label><input type="date" name="transaction_date" value="{{ item.transaction_date.isoformat() if item else today }}" required></div>
+  <div class="field"><label>Category</label><select name="category" id="category-select" data-current="{{ item.category if item else 'Food' }}" data-expense='{{ expense_categories|tojson }}' data-income='{{ income_categories|tojson }}'></select></div>
+  <div class="field"><label>Payment method</label><select name="payment_method">{% for method in payment_methods %}<option {{ 'selected' if item and item.payment_method==method else '' }}>{{ method }}</option>{% endfor %}</select></div>
+  <div class="field full"><label>Description <span class="hint-inline">Optional</span></label><input name="description" maxlength="250" placeholder="What was this transaction for?" value="{{ item.description if item else '' }}"></div>
+  <div class="field full"><button class="btn btn-primary" type="submit">{{ 'Save changes' if item else 'Save transaction' }}</button></div>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login · SpendWise{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-symbol">₹</div><p class="eyebrow">WELCOME BACK</p><h1>Sign in to your account</h1>
+  <p class="muted">Take control of your money, one day at a time.</p>
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Phone number</label><input type="tel" name="phone_number" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+    <div class="label-row"><label>Password</label><a href="{{ url_for('forgot_password') }}">Forgot password?</a></div>
+    <div class="password-wrap"><input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="show-password" data-password-toggle="password">Show</button></div>
+    <label class="check-label"><input type="checkbox" name="remember"> Remember me</label>
+    <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+  </form><p class="auth-switch">Don't have an account? <a href="{{ url_for('register') }}">Create account</a></p>
+  <p class="auth-foot">Your finances, organized in one place.</p>
+</div>
+{% endblock %}
